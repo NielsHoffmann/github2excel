@@ -25,9 +25,25 @@
             background: white;
             border-radius: 12px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 500px;
+            max-width: 900px;
             width: 100%;
             padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        .form-container {
+            display: flex;
+            flex-direction: column;
         }
 
         h1 {
@@ -265,35 +281,92 @@
         .stat-item:last-child {
             margin-bottom: 0;
         }
+
+        .instructions-box {
+            background: #f6f8fa;
+            border-left: 3px solid #d1d5da;
+            border-radius: 4px;
+            padding: 16px;
+            font-size: 13px;
+            position: sticky;
+            top: 40px;
+        }
+
+        .instructions-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .instructions-box ol {
+            margin: 0;
+            padding-left: 18px;
+            color: #666;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .instructions-box li {
+            margin-bottom: 6px;
+        }
+
+        .instructions-box strong {
+            color: #333;
+        }
+
+        .instructions-box a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .instructions-box a:hover {
+            text-decoration: underline;
+        }
+
+        .instructions-box .token-note {
+            background: #ffeaa7;
+            border-left: 3px solid #fdcb6e;
+            padding: 8px 10px;
+            border-radius: 3px;
+            margin-top: 10px;
+            font-size: 11px;
+            color: #856404;
+            line-height: 1.4;
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📊 GitHub Issues Exporter</h1>
-        <p class="subtitle">Export repository issues to Excel in seconds</p>
+        <div class="form-container">
+            <h1>📊 GitHub Issues Exporter</h1>
+            <p class="subtitle">Export repository issues to Excel in seconds</p>
 
-        <div class="token-warning">
-            <strong>⚠️ Security Note:</strong> Create a fine-grained personal access token with <strong>read</strong>-only access to the specific repository. Avoid using tokens with broad permissions.
-        </div>
+            <!-- <div class="token-warning">
+                <strong>⚠️ Security Note:</strong> Create a fine-grained personal access token with <strong>read</strong>-only access to the specific repository. Avoid using tokens with broad permissions.
+            </div> -->
 
-        <div id="message" class="message"></div>
+            <div id="message" class="message"></div>
 
-        <div id="stats" class="stats">
-            <div class="stat-item">
-                <span>Issues fetched:</span>
-                <strong id="issueCount">0</strong>
+            <div id="stats" class="stats">
+                <div class="stat-item">
+                    <span>Issues fetched:</span>
+                    <strong id="issueCount">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Open issues:</span>
+                    <strong id="openCount">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Closed issues:</span>
+                    <strong id="closedCount">0</strong>
+                </div>
             </div>
-            <div class="stat-item">
-                <span>Open issues:</span>
-                <strong id="openCount">0</strong>
-            </div>
-            <div class="stat-item">
-                <span>Closed issues:</span>
-                <strong id="closedCount">0</strong>
-            </div>
-        </div>
 
-        <form id="issueForm">
+            <form id="issueForm">
             <div class="form-group">
                 <label for="token">GitHub Token *</label>
                 <input 
@@ -347,6 +420,24 @@
 
         <div class="footer">
             🎉 Pure frontend • No server needed • GitHub Pages compatible
+        </div>
+        </div>
+
+        <div class="instructions-box">
+            <h3>📖 Hoe maak je een GitHub token aan?</h3>
+            <ol>
+                <li>Ga naar <strong><a href="https://github.com/settings/tokens" target="_blank">github.com/settings/tokens</a></strong></li>
+                <li>Klik op <strong>"Generate new token"</strong> en selecteer <strong>"Fine-grained personal access token"</strong></li>
+                <li>Geef de token een naam (bijv. "github2excel")</li>
+                <li>Selecteer onder <strong>"Repository access"</strong> de optie <strong>"Only select repositories"</strong></li>
+                <li>Kies de repository waarvoor je het token nodig hebt</li>
+                <li>Scrol naar <strong>"Repository permissions"</strong> en zet <strong>"Issues"</strong> op <strong>"Read-only"</strong></li>
+                <li>Klik op <strong>"Generate token"</strong></li>
+                <li>Kopieer het token en plak het in het veld hierboven</li>
+                <div class="token-note">
+                    <strong>⚠️ Belangrijk:</strong> Bewaar je token veilig en deel het nooit! Dit token is alleen voor jezelf.
+                </div>
+            </ol>
         </div>
     </div>
 
